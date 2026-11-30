@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: anegami_web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: Cartas-db
+          property: connectionString
+
+databases:
+  - name: Cartas-db
+    databaseName: Cartas
+    plan: free

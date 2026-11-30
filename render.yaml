@@ -17,5 +17,5 @@ services:
 
 databases:
   - name: Cartas-db
-    databaseName: Cartas
+    databaseName: cartas_db
     plan: free

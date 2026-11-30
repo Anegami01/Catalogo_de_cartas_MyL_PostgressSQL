@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const { Pool } = require("pg");
@@ -7,21 +8,30 @@ const { Pool } = require("pg");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Permite que tu frontend se comunique con el servidor
 app.use(cors());
 
-// Conexión a la base de datos PostgreSQL usando los datos del .env
-const pool = new Pool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 5432),
-    database: process.env.DB_DATABASE,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD
-});
+// Render proporciona DATABASE_URL. Las variables DB_* siguen disponibles para desarrollo local.
+const pool = process.env.DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: process.env.NODE_ENV === "production"
+            ? { rejectUnauthorized: false }
+            : false
+      })
+    : new Pool({
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT || 5432),
+        database: process.env.DB_DATABASE,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD
+      });
 
-// Ruta de prueba
-app.get("/", (req, res) => {
-    res.send("Backend de cartas Mitos y Leyendas funcionando.");
+// Sirve index.html y los recursos del frontend desde el mismo despliegue.
+app.use(express.static(path.join(__dirname, "..", "Frontend")));
+
+// Ruta de salud
+app.get("/api/health", (req, res) => {
+    res.json({ status: "ok" });
 });
 
 // Ruta principal que pide tu Frontend: /api/productos
@@ -56,5 +66,5 @@ app.get("/api/productos", async (req, res) => {
 
 // Enciende el servidor
 app.listen(PORT, () => {
-    console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+    console.log(`Servidor ejecutándose en el puerto ${PORT}`);
 });

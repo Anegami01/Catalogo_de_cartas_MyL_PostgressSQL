@@ -64,4 +64,20 @@ Aplicación web Full Stack para consultar un catálogo de 514 cartas de *Mitos y
    *El servidor estará disponible en `http://localhost:3000`.*
 
 ### 3. Frontend
-Abre el archivo `Frontend/index.html` en tu navegador web (o mediante la extensión Live Server de VS Code).
+Abre `http://localhost:3000` en tu navegador (el servidor Express sirve el frontend automáticamente), o abre `Frontend/index.html` con Live Server.
+
+---
+
+## ☁️ Despliegue en Render.com
+
+El repositorio incluye un Blueprint ([render.yaml](render.yaml)) listo para desplegar el **Web Service** (Node.js/Express + Frontend) y la base de datos **PostgreSQL** automáticamente:
+
+1. Sube tus cambios a tu repositorio en GitHub.
+2. En [Render.com](https://render.com), haz clic en **New + → Blueprint**.
+3. Conecta el repositorio `Catalogo_de_cartas_MyL_PostgressSQL`.
+4. Render detectará `render.yaml` y creará automáticamente:
+   - El servicio web `anegami-web` (Node.js, con health check en `/api/health`).
+   - La base de datos PostgreSQL `cartas-db` (nombre interno `cartas`), conectada vía `DATABASE_URL`.
+5. Al arrancar por primera vez, `Backend/server.js` ejecutará automáticamente `base_datos_myl_oficial.sql` dentro de una transacción para crear las tablas y cargar las 514 cartas.
+
+> **Nota sobre el plan gratuito de Render:** El servicio web entra en reposo tras 15 minutos de inactividad (la primera carga puede tardar ~30–50 segundos en despertar) y las bases de datos PostgreSQL gratuitas expiran a los 30 días.

@@ -1,6 +1,11 @@
 ////////////////////////////// variables //////////////////////////////////////////////////////
-const esLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-const urlAPI = esLocal ? "http://localhost:3000/api/productos" : "/api/productos";
+const esArchivoLocal = window.location.protocol === "file:";
+const esLiveServer = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    && window.location.port !== ""
+    && window.location.port !== "3000";
+const urlAPI = (esArchivoLocal || esLiveServer)
+    ? "http://localhost:3000/api/productos"
+    : "/api/productos";
 const contenedor = document.querySelector("#tablaProductos");
 const producto_a_buscar = document.querySelector("#buscarNombre");
 const mensaje = document.querySelector("#mensaje");

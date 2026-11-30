@@ -3,20 +3,19 @@ services:
     name: anegami-web
     runtime: node
     plan: free
-    rootDir: Backend
-    buildCommand: npm ci
-    startCommand: npm start
+    buildCommand: npm ci --prefix Backend
+    startCommand: npm start --prefix Backend
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: Cartas-db
+          name: cartas-db
           property: connectionString
       - key: NODE_ENV
         value: production
 
 databases:
-  - name: Cartas-db
+  - name: cartas-db
     databaseName: cartas
     plan: free
